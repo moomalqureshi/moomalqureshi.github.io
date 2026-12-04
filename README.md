@@ -21,6 +21,23 @@ npm i
 npm run dev
 ```
 
+## Static build and GitHub Pages
+
+The site is built as static files and published to GitHub Pages from `.github/workflows/pages.yml`.
+
+```sh
+bun install --frozen-lockfile
+bun run build
+```
+
+The output is written to `dist/client/`, which contains `index.html`, `blog/index.html`, and `404.html`.
+
+The `BASE_PATH` environment variable sets the URL prefix the site is served from. It defaults to `/`. The published project page is `https://moomalqureshi.github.io/personal-website/`, so the workflow builds with:
+
+```sh
+BASE_PATH=/personal-website/ bun run build
+```
+
 ## Built with
 
 - TanStack Start

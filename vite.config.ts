@@ -9,10 +9,21 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Static build for GitHub Pages. BASE_PATH is "/" locally and "/personal-website/" in CI.
+const basePath = process.env.BASE_PATH ?? "/";
+
 export default defineConfig({
+  // Skip the Nitro/Cloudflare server build: the site is deployed as static files only.
+  nitro: false,
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
     server: { entry: "server" },
+    // Prerender every route to static HTML, discovering routes through internal links.
+    prerender: { enabled: true, crawlLinks: true },
+    // Renders the app's "Page not found" route, copied to 404.html after the build.
+    pages: [{ path: "/404" }],
+  },
+  vite: {
+    base: basePath,
   },
 });
