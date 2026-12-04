@@ -9,7 +9,7 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-// Static build for GitHub Pages. BASE_PATH is "/" locally and "/personal-website/" in CI.
+// Static build for GitHub Pages. BASE_PATH is "/" locally and in CI (the site is served from the user site root).
 const basePath = process.env["BASE_PATH"] ?? "/";
 
 export default defineConfig({
