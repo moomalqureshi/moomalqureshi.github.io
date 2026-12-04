@@ -1,0 +1,201 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * Berlin techie: concrete dark, BVG signal yellow, hairline rules, hard corners,
+ * mono micro-labels. The design lives in this file: oklch color tokens on the shadcn
+ * variables (--background, --foreground, --primary, ...) plus new tokens, font tokens,
+ * and custom utilities.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * All colors MUST use oklch format.
+ */
+
+@theme inline {
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --shadow-soft: 0 24px 48px -28px oklch(0 0 0 / 0.9);
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0.125rem;
+  --radius-xl: 0.25rem;
+  --radius-2xl: 0.375rem;
+  --radius-3xl: 0.5rem;
+  --radius-4xl: 0.75rem;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-signal: var(--signal);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* BVG-style signal yellow — the one loud color in the system. */
+  --signal: oklch(0.86 0.19 103);
+  --radius: 0.125rem;
+  --background: oklch(0.15 0.01 255);
+  --foreground: oklch(0.94 0.01 95);
+  --card: oklch(0.185 0.012 255);
+  --card-foreground: oklch(0.94 0.01 95);
+  --popover: oklch(0.185 0.012 255);
+  --popover-foreground: oklch(0.94 0.01 95);
+  --primary: var(--signal);
+  --primary-foreground: oklch(0.16 0.02 95);
+  --secondary: oklch(0.24 0.014 255);
+  --secondary-foreground: oklch(0.94 0.01 95);
+  --muted: oklch(0.22 0.012 255);
+  --muted-foreground: oklch(0.68 0.02 250);
+  --accent: oklch(0.26 0.05 103);
+  --accent-foreground: oklch(0.88 0.17 100);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.96 0.01 95);
+  --border: oklch(0.94 0.01 95 / 0.14);
+  --input: oklch(0.94 0.01 95 / 0.18);
+  --ring: var(--signal);
+  /* Berlin transit palette: signal yellow, S-Bahn green, U-Bahn blue, brick, concrete. */
+  --chart-1: oklch(0.86 0.19 103);
+  --chart-2: oklch(0.6 0.16 155);
+  --chart-3: oklch(0.5 0.16 250);
+  --chart-4: oklch(0.72 0.14 60);
+  --chart-5: oklch(0.7 0.02 250);
+  --sidebar: oklch(0.15 0.01 255);
+  --sidebar-foreground: oklch(0.94 0.01 95);
+  --sidebar-primary: oklch(0.86 0.19 103);
+  --sidebar-primary-foreground: oklch(0.16 0.02 95);
+  --sidebar-accent: oklch(0.24 0.014 255);
+  --sidebar-accent-foreground: oklch(0.94 0.01 95);
+  --sidebar-border: oklch(0.94 0.01 95 / 0.14);
+  --sidebar-ring: oklch(0.86 0.19 103);
+}
+
+.dark {
+  --background: oklch(0.15 0.01 255);
+  --foreground: oklch(0.94 0.01 95);
+  --card: oklch(0.185 0.012 255);
+  --card-foreground: oklch(0.94 0.01 95);
+  --popover: oklch(0.185 0.012 255);
+  --popover-foreground: oklch(0.94 0.01 95);
+  --primary: var(--signal);
+  --primary-foreground: oklch(0.16 0.02 95);
+  --secondary: oklch(0.24 0.014 255);
+  --secondary-foreground: oklch(0.94 0.01 95);
+  --muted: oklch(0.22 0.012 255);
+  --muted-foreground: oklch(0.68 0.02 250);
+  --accent: oklch(0.26 0.05 103);
+  --accent-foreground: oklch(0.88 0.17 100);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.96 0.01 95);
+  --border: oklch(0.94 0.01 95 / 0.14);
+  --input: oklch(0.94 0.01 95 / 0.18);
+  --ring: var(--signal);
+  --chart-1: oklch(0.86 0.19 103);
+  --chart-2: oklch(0.6 0.16 155);
+  --chart-3: oklch(0.5 0.16 250);
+  --chart-4: oklch(0.72 0.14 60);
+  --chart-5: oklch(0.7 0.02 250);
+  --sidebar: oklch(0.15 0.01 255);
+  --sidebar-foreground: oklch(0.94 0.01 95);
+  --sidebar-primary: oklch(0.86 0.19 103);
+  --sidebar-primary-foreground: oklch(0.16 0.02 95);
+  --sidebar-accent: oklch(0.24 0.014 255);
+  --sidebar-accent-foreground: oklch(0.94 0.01 95);
+  --sidebar-border: oklch(0.94 0.01 95 / 0.14);
+  --sidebar-ring: oklch(0.86 0.19 103);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background-color: var(--signal);
+    color: oklch(0.16 0.02 95);
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Mono micro-label, like transit signage. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Hard offset block shadow, brutalist rather than soft. */
+@utility shadow-block {
+  box-shadow: 6px 6px 0 0 var(--signal);
+}
+
+@utility shadow-block-muted {
+  box-shadow: 5px 5px 0 0 oklch(0.26 0.014 255);
+}
+
+/* Concrete grid, like blueprint paper under the content. */
+@utility grid-concrete {
+  background-image:
+    linear-gradient(to right, oklch(0.94 0.01 95 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.94 0.01 95 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
