@@ -1,6 +1,6 @@
 export const profile = {
   name: "Moomal Qureshi",
-  role: "Developer & writer (deploy test)",
+  role: "Developer & writer",
   intro:
     "I build thoughtful tech projects and write about what I learn along the way — from small experiments to full apps.",
   email: "hello@example.com",
