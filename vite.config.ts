@@ -10,7 +10,7 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 // Static build for GitHub Pages. BASE_PATH is "/" locally and "/personal-website/" in CI.
-const basePath = process.env.BASE_PATH ?? "/";
+const basePath = process.env["BASE_PATH"] ?? "/";
 
 export default defineConfig({
   // Skip the Nitro/Cloudflare server build: the site is deployed as static files only.

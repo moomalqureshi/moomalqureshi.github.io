@@ -63,9 +63,7 @@ function Index() {
 
         <section id="work" className="py-16">
           <div className="flex items-end justify-between gap-6 border-b border-border pb-4">
-            <h2 className="font-display text-3xl text-foreground md:text-4xl">
-              Selected projects
-            </h2>
+            <h2 className="font-display text-3xl text-foreground md:text-4xl">Selected projects</h2>
             <span className="label text-muted-foreground">
               {String(projects.length).padStart(2, "0")} shipped
             </span>
@@ -77,17 +75,11 @@ function Index() {
                 className="group relative bg-card p-6 transition hover:bg-secondary"
               >
                 <div className="flex items-center justify-between">
-                  <span className="label text-primary">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                  <span className="label text-primary">{String(i + 1).padStart(2, "0")}</span>
                   <span className="label text-muted-foreground">{p.tag}</span>
                 </div>
-                <h3 className="mt-6 font-display text-xl text-card-foreground">
-                  {p.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {p.desc}
-                </p>
+                <h3 className="mt-6 font-display text-xl text-card-foreground">{p.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {p.stack.map((s) => (
                     <span

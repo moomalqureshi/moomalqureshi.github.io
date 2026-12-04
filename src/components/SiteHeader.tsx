@@ -2,8 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { profile } from "@/lib/content";
 
 export function SiteHeader() {
-  const link =
-    "label text-muted-foreground transition-colors hover:text-foreground";
+  const link = "label text-muted-foreground transition-colors hover:text-foreground";
   return (
     <header>
       <div className="h-1.5 w-full bg-primary" />
@@ -25,11 +24,7 @@ export function SiteHeader() {
           >
             Projects
           </Link>
-          <Link
-            to="/blog"
-            className={link}
-            activeProps={{ className: "label text-primary" }}
-          >
+          <Link to="/blog" className={link} activeProps={{ className: "label text-primary" }}>
             Blog
           </Link>
           <a href={`mailto:${profile.email}`} className={link}>
